@@ -1,0 +1,272 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Administrator",
+      "email": "admin@mail.com",
+      "password": "123456",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "name": "Petugas Puskesmas",
+      "email": "petugas@mail.com",
+      "password": "123456",
+      "role": "officer"
+    },
+    {
+      "id": "3",
+      "name": "Robby",
+      "email": "user@mail.com",
+      "password": "123456",
+      "role": "user"
+    },
+    {
+      "id": "4",
+      "name": "Budi Santoso",
+      "email": "budi@mail.com",
+      "password": "123456",
+      "role": "user"
+    },
+    {
+      "id": "5",
+      "name": "Siti Aisyah",
+      "email": "siti@mail.com",
+      "password": "123456",
+      "role": "user"
+    },
+    {
+      "name": "Robby ihzan permana",
+      "email": "siapaaja@gamial.com",
+      "phone": "111111111111",
+      "password": "12345678",
+      "role": "user",
+      "id": "MtWpfjPx88A"
+    },
+    {
+      "name": "Robby ihzan permana",
+      "email": "akuganteng@gmail.com",
+      "phone": "0000000000000",
+      "password": "00000000",
+      "role": "user",
+      "id": "aTBZlsx"
+    }
+  ],
+  "officers": [
+    {
+      "id": "1",
+      "name": "Andi Saputra",
+      "email": "andi@mail.com",
+      "password": "123456",
+      "service": "Puskesmas"
+    },
+    {
+      "id": "2",
+      "name": "Budi Pratama",
+      "email": "budi@mail.com",
+      "password": "123456",
+      "service": "Samsat"
+    }
+  ],
+  "services": [
+    {
+      "id": "1",
+      "name": "Administrasi Desa",
+      "estimatedTime": 10
+    },
+    {
+      "id": "2",
+      "name": "Puskesmas",
+      "estimatedTime": 15
+    },
+    {
+      "id": "3",
+      "name": "Samsat",
+      "estimatedTime": 20
+    },
+    {
+      "id": "4",
+      "name": "BPJS",
+      "estimatedTime": 15
+    },
+    {
+      "id": "5",
+      "name": "Pelayanan Umum",
+      "estimatedTime": 10
+    }
+  ],
+  "queues": [
+    {
+      "id": "1",
+      "queueNumber": "A001",
+      "serviceId": 1,
+      "serviceName": "Administrasi Desa",
+      "status": "Selesai",
+      "position": 1,
+      "estimatedTime": 10,
+      "date": "2026-06-26"
+    },
+    {
+      "id": "2",
+      "queueNumber": "A002",
+      "serviceId": 2,
+      "serviceName": "Puskesmas",
+      "status": "Selesai",
+      "position": 2,
+      "estimatedTime": 15,
+      "date": "2026-06-26"
+    },
+    {
+      "id": "3",
+      "queueNumber": "A003",
+      "serviceId": 3,
+      "serviceName": "Samsat",
+      "status": "Selesai",
+      "position": 3,
+      "estimatedTime": 20,
+      "date": "2026-06-26"
+    },
+    {
+      "id": "4",
+      "queueNumber": "A004",
+      "serviceId": 4,
+      "serviceName": "BPJS",
+      "status": "Selesai",
+      "position": 4,
+      "estimatedTime": 15,
+      "date": "2026-06-26"
+    },
+    {
+      "queueNumber": "A005",
+      "serviceId": "5",
+      "serviceName": "Pelayanan Umum",
+      "status": "Selesai",
+      "position": 5,
+      "estimatedTime": 10,
+      "date": "26/6/2026",
+      "id": "qmtmdEBqgUI"
+    },
+    {
+      "userId": "MtWpfjPx88A",
+      "userName": "Robby ihzan permana",
+      "serviceId": "4",
+      "serviceName": "BPJS",
+      "queueNumber": "A006",
+      "status": "Selesai",
+      "estimatedTime": 15,
+      "date": "27/6/2026",
+      "id": "ERPLAXYLze4"
+    },
+    {
+      "userId": "MtWpfjPx88A",
+      "userName": "Robby ihzan permana",
+      "serviceId": "1",
+      "serviceName": "Administrasi Desa",
+      "queueNumber": "A007",
+      "status": "Selesai",
+      "estimatedTime": 10,
+      "date": "27/6/2026",
+      "id": "fEN71cYYd7Q"
+    },
+    {
+      "userId": "MtWpfjPx88A",
+      "userName": "Robby ihzan permana",
+      "serviceId": "5",
+      "serviceName": "Pelayanan Umum",
+      "queueNumber": "A008",
+      "status": "Selesai",
+      "estimatedTime": 10,
+      "date": "27/6/2026",
+      "id": "L8Y0R7r3pKs"
+    },
+    {
+      "userId": "MtWpfjPx88A",
+      "userName": "Robby ihzan permana",
+      "serviceId": "3",
+      "serviceName": "Samsat",
+      "queueNumber": "A009",
+      "status": "Selesai",
+      "estimatedTime": 20,
+      "date": "27/6/2026",
+      "id": "WB51wXXbbzA"
+    },
+    {
+      "userId": "MtWpfjPx88A",
+      "userName": "Robby ihzan permana",
+      "serviceId": "2",
+      "serviceName": "Puskesmas",
+      "queueNumber": "A010",
+      "status": "Selesai",
+      "estimatedTime": 15,
+      "date": "27/6/2026",
+      "id": "3lP6-XjPaEw"
+    },
+    {
+      "userId": "aTBZlsx",
+      "userName": "Robby ihzan permana",
+      "serviceId": "2",
+      "serviceName": "Puskesmas",
+      "queueNumber": "A011",
+      "status": "Selesai",
+      "estimatedTime": 15,
+      "date": "28/6/2026",
+      "id": "u-eiD3D"
+    },
+    {
+      "userId": "aTBZlsx",
+      "userName": "Robby ihzan permana",
+      "serviceId": "3",
+      "serviceName": "Samsat",
+      "queueNumber": "A012",
+      "status": "Selesai",
+      "estimatedTime": 20,
+      "date": "28/6/2026",
+      "id": "ysnSWBO"
+    },
+    {
+      "userId": "aTBZlsx",
+      "userName": "Robby ihzan permana",
+      "serviceId": "1",
+      "serviceName": "Administrasi Desa",
+      "queueNumber": "A013",
+      "status": "Selesai",
+      "estimatedTime": 10,
+      "date": "28/6/2026",
+      "id": "fZEfKoe"
+    },
+    {
+      "userId": "aTBZlsx",
+      "userName": "Robby ihzan permana",
+      "serviceId": "1",
+      "serviceName": "Administrasi Desa",
+      "queueNumber": "A014",
+      "status": "Selesai",
+      "estimatedTime": 10,
+      "date": "28/6/2026",
+      "id": "NNiz5ax"
+    },
+    {
+      "userId": "aTBZlsx",
+      "userName": "Robby ihzan permana",
+      "serviceId": "1",
+      "serviceName": "Administrasi Desa",
+      "queueNumber": "A015",
+      "status": "Selesai",
+      "estimatedTime": 10,
+      "date": "28/6/2026",
+      "id": "vIFSZIu"
+    },
+    {
+      "userId": "aTBZlsx",
+      "userName": "Robby ihzan permana",
+      "serviceId": "2",
+      "serviceName": "Puskesmas",
+      "queueNumber": "A016",
+      "status": "Selesai",
+      "estimatedTime": 15,
+      "date": "28/6/2026",
+      "id": "ilxWIEZ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

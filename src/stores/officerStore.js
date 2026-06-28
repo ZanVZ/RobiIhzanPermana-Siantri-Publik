@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
-import api from '../services/api'
+
+const STORAGE_KEY = 'officers'
 
 export const useOfficerStore = defineStore('officers', {
 
@@ -13,7 +14,11 @@ export const useOfficerStore = defineStore('officers', {
 
     async fetchOfficers() {
 
-      const { data } = await api.get('/officers')
+      const data = JSON.parse(
+
+        localStorage.getItem(STORAGE_KEY)
+
+      ) || []
 
       this.officers = data
 
@@ -21,25 +26,69 @@ export const useOfficerStore = defineStore('officers', {
 
     async addOfficer(officer) {
 
-      await api.post('/officers', officer)
+      this.officers.push({
 
-      await this.fetchOfficers()
+        ...officer,
+
+        id: Date.now().toString()
+
+      })
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.officers)
+
+      )
 
     },
 
     async updateOfficer(id, officer) {
 
-      await api.put(`/officers/${id}`, officer)
+      const index = this.officers.findIndex(
 
-      await this.fetchOfficers()
+        item => item.id == id
+
+      )
+
+      if (index !== -1) {
+
+        this.officers[index] = {
+
+          ...officer,
+
+          id
+
+        }
+
+      }
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.officers)
+
+      )
 
     },
 
     async deleteOfficer(id) {
 
-      await api.delete(`/officers/${id}`)
+      this.officers = this.officers.filter(
 
-      await this.fetchOfficers()
+        item => item.id != id
+
+      )
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.officers)
+
+      )
 
     }
 

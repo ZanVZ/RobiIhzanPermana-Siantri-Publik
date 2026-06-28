@@ -83,8 +83,6 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import api from '../services/api'
-
 import { useAuthStore }
 from '../stores/authStore'
 
@@ -106,19 +104,28 @@ const handleLogin = async () => {
 
   try {
 
-    const { data } =
-      await api.get('/users')
+    const users = JSON.parse(
 
-    const user = data.find(
+      localStorage.getItem('users')
+
+    ) || []
+
+    const user = users.find(
+
       item =>
+
         item.email === email.value &&
+
         item.password === password.value
+
     )
 
     if (!user) {
 
       toast.error(
+
         'Email atau password salah'
+
       )
 
       return
@@ -128,23 +135,31 @@ const handleLogin = async () => {
     auth.login(user)
 
     toast.success(
+
       'Login berhasil'
+
     )
 
     if (user.role === 'admin') {
 
       router.push(
+
         '/admin/dashboard'
+
       )
 
     }
 
     else if (
+
       user.role === 'officer'
+
     ) {
 
       router.push(
+
         '/officer/dashboard'
+
       )
 
     }
@@ -152,7 +167,9 @@ const handleLogin = async () => {
     else {
 
       router.push(
+
         '/dashboard'
+
       )
 
     }
@@ -164,7 +181,9 @@ const handleLogin = async () => {
     console.error(error)
 
     toast.error(
-      'Gagal terhubung ke server'
+
+      'Terjadi kesalahan'
+
     )
 
   }

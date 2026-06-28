@@ -1,11 +1,13 @@
 import { defineStore } from 'pinia'
-import api from '../services/api'
+
+const STORAGE_KEY = 'users'
 
 export const useUserStore = defineStore('userStore', {
 
   state: () => ({
 
     users: [],
+
     loading: false
 
   }),
@@ -24,7 +26,11 @@ export const useUserStore = defineStore('userStore', {
 
       try {
 
-        const { data } = await api.get('/users')
+        const data = JSON.parse(
+
+          localStorage.getItem(STORAGE_KEY)
+
+        ) || []
 
         this.users = data
 
@@ -46,25 +52,69 @@ export const useUserStore = defineStore('userStore', {
 
     async addUser(user) {
 
-      await api.post('/users', user)
+      this.users.push({
 
-      await this.fetchUsers()
+        ...user,
+
+        id: Date.now().toString()
+
+      })
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.users)
+
+      )
 
     },
 
     async updateUser(id, user) {
 
-      await api.put(`/users/${id}`, user)
+      const index = this.users.findIndex(
 
-      await this.fetchUsers()
+        item => item.id == id
+
+      )
+
+      if (index !== -1) {
+
+        this.users[index] = {
+
+          ...user,
+
+          id
+
+        }
+
+      }
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.users)
+
+      )
 
     },
 
     async deleteUser(id) {
 
-      await api.delete(`/users/${id}`)
+      this.users = this.users.filter(
 
-      await this.fetchUsers()
+        item => item.id != id
+
+      )
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.users)
+
+      )
 
     }
 

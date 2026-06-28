@@ -72,8 +72,6 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import api from '../services/api'
-
 import { useToastStore }
 from '../stores/toastStore'
 
@@ -92,71 +90,100 @@ const register = async () => {
   try {
 
     if (
+
       password.value !==
+
       confirmPassword.value
+
     ) {
 
       toast.error(
+
         'Konfirmasi password tidak sesuai'
+
       )
 
       return
 
     }
 
-    const { data } =
-      await api.get('/users')
+    const users = JSON.parse(
 
-    const existingUser =
-      data.find(
-        user =>
-          user.email === email.value
-      )
+      localStorage.getItem('users')
+
+    ) || []
+
+    const existingUser = users.find(
+
+      user =>
+
+        user.email === email.value
+
+    )
 
     if (existingUser) {
 
       toast.error(
+
         'Email sudah terdaftar'
+
       )
 
       return
 
     }
 
-    await api.post('/users', {
+    users.push({
+
+      id: Date.now().toString(),
 
       name: name.value,
+
       email: email.value,
+
       phone: phone.value,
+
       password: password.value,
+
       role: 'user'
 
     })
 
+    localStorage.setItem(
+
+      'users',
+
+      JSON.stringify(users)
+
+    )
+
     toast.success(
+
       'Registrasi berhasil'
+
     )
 
     setTimeout(() => {
 
       router.push('/login')
 
-    }, 1000)
+    },1000)
 
   }
 
-  catch (error) {
-
-    toast.error(
-      'Terjadi kesalahan saat registrasi'
-    )
+  catch(error){
 
     console.error(error)
+
+    toast.error(
+
+      'Terjadi kesalahan'
+
+    )
 
   }
 
 }
-
 </script>
 
 <style scoped>

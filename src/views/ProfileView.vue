@@ -204,8 +204,6 @@ from '../stores/queueStore'
 import { useToastStore }
 from '../stores/toastStore'
 
-import api
-from '../services/api'
 
 const auth =
 useAuthStore()
@@ -301,33 +299,55 @@ const save = async()=>{
 
   try{
 
-    const payload={
+    const users = JSON.parse(
 
-      id:form.id,
+      localStorage.getItem('users')
 
-      name:form.name,
+    ) || []
 
-      email:form.email,
+    const index = users.findIndex(
 
-      phone:form.phone,
+      user => user.id == form.id
+
+    )
+
+    if(index === -1){
+
+      toast.error(
+
+        'User tidak ditemukan'
+
+      )
+
+      return
+
+    }
+
+    const payload = {
+
+      ...users[index],
+
+      name: form.name,
+
+      email: form.email,
+
+      phone: form.phone,
 
       password:
 
         password.value ||
 
-        auth.user.password,
-
-      role:
-
-        auth.user.role
+        users[index].password
 
     }
 
-    await api.put(
+    users[index] = payload
 
-      `/users/${form.id}`,
+    localStorage.setItem(
 
-      payload
+      'users',
+
+      JSON.stringify(users)
 
     )
 
@@ -347,7 +367,7 @@ const save = async()=>{
 
     )
 
-    password.value=''
+    password.value = ''
 
   }
 

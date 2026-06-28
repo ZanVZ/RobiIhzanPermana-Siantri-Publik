@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
-import api from '../services/api'
+
+const STORAGE_KEY = 'services'
 
 export const useServiceStore = defineStore('serviceStore', {
 
@@ -12,8 +13,7 @@ export const useServiceStore = defineStore('serviceStore', {
 
   getters: {
 
-    totalServices: (state) =>
-      state.services.length
+    totalServices: (state) => state.services.length
 
   },
 
@@ -25,8 +25,11 @@ export const useServiceStore = defineStore('serviceStore', {
 
       try {
 
-        const { data } =
-          await api.get('/services')
+        const data = JSON.parse(
+
+          localStorage.getItem(STORAGE_KEY)
+
+        ) || []
 
         this.services = data
 
@@ -48,33 +51,69 @@ export const useServiceStore = defineStore('serviceStore', {
 
     async addService(service) {
 
-      await api.post(
-        '/services',
-        service
-      )
+      this.services.push({
 
-      await this.fetchServices()
+        ...service,
+
+        id: Date.now().toString()
+
+      })
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.services)
+
+      )
 
     },
 
     async updateService(id, service) {
 
-      await api.put(
-        `/services/${id}`,
-        service
+      const index = this.services.findIndex(
+
+        item => item.id == id
+
       )
 
-      await this.fetchServices()
+      if (index !== -1) {
+
+        this.services[index] = {
+
+          ...service,
+
+          id
+
+        }
+
+      }
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.services)
+
+      )
 
     },
 
     async deleteService(id) {
 
-      await api.delete(
-        `/services/${id}`
+      this.services = this.services.filter(
+
+        item => item.id != id
+
       )
 
-      await this.fetchServices()
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.services)
+
+      )
 
     }
 

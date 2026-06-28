@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
-import api from '../services/api'
+
+const STORAGE_KEY = 'queues'
 
 export const useQueueStore = defineStore('queueStore', {
 
@@ -12,8 +13,7 @@ export const useQueueStore = defineStore('queueStore', {
 
   getters: {
 
-    totalQueues: (state) =>
-      state.queues.length
+    totalQueues: (state) => state.queues.length
 
   },
 
@@ -25,8 +25,11 @@ export const useQueueStore = defineStore('queueStore', {
 
       try {
 
-        const { data } =
-          await api.get('/queues')
+        const data = JSON.parse(
+
+          localStorage.getItem(STORAGE_KEY)
+
+        ) || []
 
         this.queues = data
 
@@ -48,95 +51,137 @@ export const useQueueStore = defineStore('queueStore', {
 
     async addQueue(queue) {
 
-      await api.post(
-        '/queues',
-        queue
-      )
+      this.queues.push({
 
-      await this.fetchQueues()
+        ...queue,
+
+        id: Date.now().toString()
+
+      })
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.queues)
+
+      )
 
     },
 
     async updateQueue(id, queue) {
 
-      await api.put(
-        `/queues/${id}`,
-        queue
+      const index = this.queues.findIndex(
+
+        item => item.id == id
+
       )
 
-      await this.fetchQueues()
+      if (index !== -1) {
+
+        this.queues[index] = {
+
+          ...queue,
+
+          id
+
+        }
+
+      }
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.queues)
+
+      )
 
     },
 
     async deleteQueue(id) {
 
-      await api.delete(
-        `/queues/${id}`
+      this.queues = this.queues.filter(
+
+        item => item.id != id
+
       )
 
-      await this.fetchQueues()
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.queues)
+
+      )
 
     },
+
     async callNextQueue() {
 
-  const waiting = this.queues.find(
+      const waiting = this.queues.find(
 
-    queue => queue.status === 'Menunggu'
+        queue => queue.status === 'Menunggu'
 
-  )
+      )
 
-  if (!waiting) return
+      if (!waiting) return
 
-  await api.patch(
+      waiting.status = 'Dipanggil'
 
-    `/queues/${waiting.id}`,
+      localStorage.setItem(
 
-    {
+        STORAGE_KEY,
 
-      status: 'Dipanggil'
+        JSON.stringify(this.queues)
+
+      )
+
+    },
+
+    async startService(id) {
+
+      const queue = this.queues.find(
+
+        item => item.id == id
+
+      )
+
+      if (!queue) return
+
+      queue.status = 'Sedang Dilayani'
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.queues)
+
+      )
+
+    },
+
+    async finishService(id) {
+
+      const queue = this.queues.find(
+
+        item => item.id == id
+
+      )
+
+      if (!queue) return
+
+      queue.status = 'Selesai'
+
+      localStorage.setItem(
+
+        STORAGE_KEY,
+
+        JSON.stringify(this.queues)
+
+      )
 
     }
-
-  )
-
-  await this.fetchQueues()
-
-},
-async startService(id) {
-
-  await api.patch(
-
-    `/queues/${id}`,
-
-    {
-
-      status: 'Sedang Dilayani'
-
-    }
-
-  )
-
-  await this.fetchQueues()
-
-},
-
-async finishService(id) {
-
-  await api.patch(
-
-    `/queues/${id}`,
-
-    {
-
-      status: 'Selesai'
-
-    }
-
-  )
-
-  await this.fetchQueues()
-
-},
 
   }
 
